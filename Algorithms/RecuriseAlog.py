@@ -26,7 +26,7 @@ def RecuriseTri(ax,x1,y1,x2,y2,x3,y3):
     S = CalTriSuc(A,B,C)
     DrawTri(ax,A,B,C)
     #如果三角形面积小于或者等于5，就停止了
-    if(S <= 5 ):
+    if(S <= 5):
         return
     t=0.1
     """
@@ -54,3 +54,27 @@ def CalTriSuc(A, B, C):
     s=(a+b+c)/2
     S=np.sqrt(s*(s-a)*(s-b)*(s-c))
     return S
+
+def draw_tree(plt,start, length, angle, depth):
+
+    if depth == 0:
+        return
+
+    # 计算位移
+    dx = length * np.sin(angle)
+    dy = length * np.cos(angle)
+
+    # 计算终点
+    end = start + np.array([dx, dy])
+
+    # 绘制当前树枝
+    plt.plot([start[0], end[0]],
+             [start[1], end[1]], 'ko-')
+
+    # 左树枝
+    draw_tree(plt,end, length * 0.7,
+              angle - np.radians(30), depth - 1)
+
+    # 右树枝
+    draw_tree(plt,end, length * 0.7,
+              angle + np.radians(30), depth - 1)
