@@ -21,9 +21,9 @@ fig.savefig("OutPut/Tri.png")
 '''
 
 
-
-draw_tree(plt,np.array([0, 0]), 10, 0, 6)
-
+#draw_tree(plt,np.array([0, 0]), 10, 0, 6)
+draw_Circle(ax,0,0,80,0)
+SetView(ax,-80,80,-80,80)
 plt.axis('equal')
 plt.show()
-fig.savefig("OutPut/Tree.png")
+fig.savefig("OutPut/Circle.png")

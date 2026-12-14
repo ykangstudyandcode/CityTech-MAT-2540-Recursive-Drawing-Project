@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import numpy as np
 
 from Drawing.Draw import *
@@ -78,3 +79,15 @@ def draw_tree(plt,start, length, angle, depth):
     # 右树枝
     draw_tree(plt,end, length * 0.7,
               angle + np.radians(30), depth - 1)
+def draw_Circle(ax,x,y,radius,angle):
+    if radius <= 5:
+        return
+    circle = plt.Circle((x,y),radius,fill=False)
+    ax.add_patch(circle)
+
+    new_radius = radius * 0.8
+    d = radius - new_radius
+    new_x = x + d * np.cos(angle)
+    new_y = y + d * np.sin(angle)
+    new_angle = angle - np.radians(25)
+    draw_Circle(ax,new_x,new_y,new_radius,new_angle)
